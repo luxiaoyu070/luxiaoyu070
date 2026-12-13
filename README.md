@@ -1,7 +1,13 @@
 <div align="center">
-  <img src="./assets/terminal.svg" width="100%" alt="Leo Terminal Profile" />
+  <img src="./assets/nailong-matrix.gif" width="100%" alt="Leo Nailong Matrix Animation" />
 </div>
 
-<div align="right">
-  <sub><code>❯</code> <a href="https://github.com/luxiaoyu070/bili-hardcore-jev">cd ~/featured/bili-hardcore-jev</a></sub>
+<br />
+
+<div align="center">
+  <strong>Leo</strong> &nbsp;·&nbsp; Exploring AI Agents, LLM Workflows &amp; Python Automation
+  <br />
+  <sub>Python · TypeScript · JavaScript · Git · Linux · VS Code</sub>
+  <br /><br />
+  <sub>Featured: <a href="https://github.com/luxiaoyu070/bili-hardcore-jev"><strong>bili-hardcore-jev</strong></a> — Single-file, zero-dependency Python script powered by JEV that automates Bilibili's 100-question Hardcore Member Quiz.</sub>
 </div>

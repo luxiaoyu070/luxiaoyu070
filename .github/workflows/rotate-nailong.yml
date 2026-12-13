@@ -1,0 +1,61 @@
+name: Rotate Nailong Matrix
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick random Nailong matrix GIF
+        run: |
+          python3 - <<'EOF'
+          import glob, random, re
+
+          gifs = sorted("./" + p.replace("\\", "/") for p in glob.glob("assets/*.gif"))
+          if len(gifs) < 2:
+              raise SystemExit(f"Need at least 2 GIFs in assets/, found {gifs}")
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              readme = f.read()
+
+          m = re.search(r"<!-- NAILONG:START -->.*?<!-- NAILONG:END -->", readme, re.S)
+          if not m:
+              raise SystemExit("NAILONG markers not found in README.md")
+
+          cur_m = re.search(r'src="([^"]+)"', m.group(0))
+          current = cur_m.group(1) if cur_m else ""
+          candidates = [g for g in gifs if g != current]
+          chosen = random.choice(candidates)
+
+          new_block = (
+              "<!-- NAILONG:START -->\n"
+              '<div align="center">\n'
+              f'  <img src="{chosen}" width="100%" alt="Leo Nailong Matrix Animation" />\n'
+              "</div>\n"
+              "<!-- NAILONG:END -->"
+          )
+          updated = readme[:m.start()] + new_block + readme[m.end():]
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(updated)
+          print(f"Rotated: {current} -> {chosen}")
+          EOF
+
+      - name: Commit and push updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet README.md; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git add README.md
+          git commit -m "chore: rotate random Nailong matrix GIF"
+          git push

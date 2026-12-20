@@ -11,5 +11,7 @@
   <br />
   <sub>Python · TypeScript · JavaScript · Git · Linux · VS Code</sub>
   <br /><br />
+  <sub><a href="https://github.com/luxiaoyu070/fenceimports"><strong>fenceimports</strong></a> checks Python examples in Markdown and MDX for missing imports without running them.</sub>
+  <br />
   <sub>Featured: <a href="https://github.com/luxiaoyu070/bili-hardcore-jev"><strong>bili-hardcore-jev</strong></a> — Single-file, zero-dependency Python script powered by JEV that automates Bilibili's 100-question Hardcore Member Quiz.</sub>
 </div>

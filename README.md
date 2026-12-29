@@ -1,6 +1,6 @@
 <!-- NAILONG:START -->
 <div align="center">
-  <img src="./assets/nailong-solo-laugh.gif?v=1798531434" width="100%" alt="Leo Nailong Matrix Animation" />
+  <img src="./assets/nailong-fist-pose.gif?v=1798561558" width="100%" alt="Leo Nailong Matrix Animation" />
 </div>
 <!-- NAILONG:END -->
 
